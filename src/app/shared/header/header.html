@@ -1,0 +1,80 @@
+<header class="header">
+  <div class="container">
+    <a class="logo" routerLink="/" (click)="closeMenu()">
+      <img src="/logo.png" alt="Hiba logo">
+    </a>
+
+    <div class="right-side">
+      <nav class="nav desktop-nav">
+        <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+          {{ text().nav.home }}
+        </a>
+        <a routerLink="/chi-sono" routerLinkActive="active">
+          {{ text().nav.about }}
+        </a>
+        <a routerLink="/contatti" routerLinkActive="active">
+          {{ text().nav.contact }}
+        </a>
+      </nav>
+
+      <div class="lang-switch desktop-lang">
+        <button
+          [class.active]="languageService.currentLanguage() === 'it'"
+          (click)="setLanguage('it')"
+        >
+          IT
+        </button>
+        <button
+          [class.active]="languageService.currentLanguage() === 'en'"
+          (click)="setLanguage('en')"
+        >
+          EN
+        </button>
+      </div>
+
+      <button
+        class="burger-btn"
+        type="button"
+        [class.open]="menuOpen()"
+        (click)="toggleMenu()"
+        aria-label="Apri menu"
+        aria-expanded="{{ menuOpen() }}"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </div>
+
+  <div class="bottom-line"></div>
+
+  <div class="mobile-menu" [class.open]="menuOpen()">
+    <nav class="mobile-nav">
+      <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" (click)="closeMenu()">
+        {{ text().nav.home }}
+      </a>
+      <a routerLink="/chi-sono" routerLinkActive="active" (click)="closeMenu()">
+        {{ text().nav.about }}
+      </a>
+      <a routerLink="/contatti" routerLinkActive="active" (click)="closeMenu()">
+        {{ text().nav.contact }}
+      </a>
+    </nav>
+
+    <div class="lang-switch mobile-lang">
+      <button
+        [class.active]="languageService.currentLanguage() === 'it'"
+        (click)="setLanguage('it')"
+      >
+        IT
+      </button>
+      <button
+        [class.active]="languageService.currentLanguage() === 'en'"
+        (click)="setLanguage('en')"
+      >
+        EN
+      </button>
+    </div>
+  </div>
+</header>

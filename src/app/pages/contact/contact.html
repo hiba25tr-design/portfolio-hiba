@@ -1,0 +1,153 @@
+<section class="contact-page">
+  <div class="contact-shell">
+    <header class="contact-hero">
+      <p class="contact-eyebrow">Pagina contatti</p>
+      <h1>Contattami</h1>
+      <p class="contact-intro">
+        Se vuoi conoscermi meglio, approfondire il mio profilo o
+        inviarmi una richiesta di colloquio, qui trovi tutto il
+        necessario.
+      </p>
+    </header>
+
+    <section class="contact-layout">
+      <aside class="contact-info">
+        <div class="contact-info__line"></div>
+
+        <h2>Contatti</h2>
+
+        <div class="contact-info__item">
+          <span>Email</span>
+          <a href="mailto:tuaemail@example.com">tuaemail@example.com</a>
+        </div>
+
+        <div class="contact-info__item">
+          <span>LinkedIn</span>
+          <a href="https://linkedin.com/in/tuoprofilo" target="_blank" rel="noreferrer">
+            linkedin.com/in/tuoprofilo
+          </a>
+        </div>
+
+        <div class="contact-info__item">
+          <span>Disponibilità</span>
+          <p>
+            Aperta a opportunità formative,
+            colloqui e collaborazioni future.
+          </p>
+        </div>
+      </aside>
+
+      <div class="contact-card">
+        <div class="contact-card__head">
+          <h2>Richiesta di contatto</h2>
+          <p>
+            Compila il form per inviarmi un messaggio o richiedere un colloquio.
+          </p>
+        </div>
+
+        <form class="contact-form" [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+          <div class="form-row form-row--two">
+            <div class="form-field">
+              <label for="fullName">Nome e cognome</label>
+              <input
+                id="fullName"
+                type="text"
+                formControlName="fullName"
+                placeholder="Il tuo nome completo"
+                [class.is-invalid]="showError('fullName')"
+                autocomplete="name"
+              />
+              @if (showError('fullName')) {
+                <small>{{ getErrorMessage('fullName') }}</small>
+              }
+            </div>
+
+            <div class="form-field">
+              <label for="email">Email</label>
+              <input
+                id="email"
+                type="email"
+                formControlName="email"
+                placeholder="La tua email"
+                [class.is-invalid]="showError('email')"
+                autocomplete="email"
+              />
+              @if (showError('email')) {
+                <small>{{ getErrorMessage('email') }}</small>
+              }
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label for="subject">Oggetto</label>
+            <input
+              id="subject"
+              type="text"
+              formControlName="subject"
+              placeholder="Richiesta dal portfolio"
+              [class.is-invalid]="showError('subject')"
+            />
+            @if (showError('subject')) {
+              <small>{{ getErrorMessage('subject') }}</small>
+            }
+          </div>
+
+          <div class="form-field">
+            <label for="message">Messaggio</label>
+            <textarea
+              id="message"
+              rows="7"
+              formControlName="message"
+              placeholder="Raccontami brevemente il motivo del contatto o il progetto..."
+              [class.is-invalid]="showError('message')"
+            ></textarea>
+
+            <div class="field-meta">
+              @if (showError('message')) {
+                <small>{{ getErrorMessage('message') }}</small>
+              } @else {
+                <small class="field-hint">Scrivi un messaggio chiaro e sintetico.</small>
+              }
+
+              <span class="char-count">{{ messageLength() }}/1200</span>
+            </div>
+          </div>
+
+          <div class="hp-field" aria-hidden="true">
+            <label for="companyWebsite">Website</label>
+            <input
+              id="companyWebsite"
+              type="text"
+              formControlName="companyWebsite"
+              tabindex="-1"
+              autocomplete="off"
+            />
+          </div>
+
+          <label class="checkbox-field">
+            <input type="checkbox" formControlName="privacy" />
+            <span>Accetto il trattamento dei dati per essere ricontattato/a.</span>
+          </label>
+
+          @if (showError('privacy')) {
+            <small class="checkbox-error">{{ getErrorMessage('privacy') }}</small>
+          }
+
+          @if (errorMessage()) {
+            <p class="form-feedback form-feedback--error">{{ errorMessage() }}</p>
+          }
+
+          @if (isSuccess()) {
+            <p class="form-feedback form-feedback--success">
+              Messaggio inviato correttamente.
+            </p>
+          }
+
+          <button class="submit-btn" type="submit" [disabled]="isSubmitting()">
+            {{ isSubmitting() ? 'Invio in corso...' : 'Invia richiesta' }}
+          </button>
+        </form>
+      </div>
+    </section>
+  </div>
+</section>
